@@ -124,6 +124,7 @@ features:
 
   - code: ops.meeting.recap
     module: meeting
+    # timeout 120s 为本单自定（沿用纪要汇总档，任务书未单列）
     display_name: 对外回顾稿
     review_level: L2
     models:
@@ -137,6 +138,7 @@ features:
 
   - code: ops.eval
     module: eval
+    # timeout 120s 与独立配额 500,000 均为本单自定
     display_name: 评测专用
     review_level: L0
     models:
