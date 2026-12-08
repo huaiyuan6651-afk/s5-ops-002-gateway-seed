@@ -38,13 +38,18 @@ EXPECTED_CODES = [
     "ops.eval",
 ]
 
-# 任务书规定的 timeout 档位（毫秒）
+# 任务书给定的 timeout 档位（毫秒）：方案 90s、文案 45s、纪要分段 60s、纪要汇总 120s
 ALLOWED_TIMEOUTS = {
     "ops.event_plan": 90000,
     "ops.event_plan_section": 90000,
     "ops.meeting.map": 60000,
     "ops.meeting.reduce": 120000,
+}
+
+# 本单自定（任务书未单列）：对外回顾稿沿用纪要汇总档，评测沿用 120s
+SELF_DEFINED_TIMEOUTS = {
     "ops.meeting.recap": 120000,
+    "ops.eval": 120000,
 }
 COPY_TIMEOUT = 45000           # 文案类统一 45 秒
 EVAL_TIMEOUT = 120000          # 评测专用 120 秒
@@ -106,7 +111,9 @@ def validate(seed: Dict[str, Any]) -> List[Dict[str, Any]]:
         expected_level = "L2" if code in L2_CODES else "L1" if code in L1_CODES else "L0" if code in L0_CODES else None
         if expected_level and level != expected_level:
             errors.append("%s 复核级别应为 %s，实际 %s" % (code, expected_level, level))
-        expected_timeout = ALLOWED_TIMEOUTS.get(code, COPY_TIMEOUT if code.startswith("ops.copy") else EVAL_TIMEOUT)
+        expected_timeout = (ALLOWED_TIMEOUTS.get(code)
+                        or SELF_DEFINED_TIMEOUTS.get(code)
+                        or (COPY_TIMEOUT if code.startswith("ops.copy") else EVAL_TIMEOUT))
         if f.get("timeout_ms") != expected_timeout:
             errors.append("%s timeout_ms 应为 %d，实际 %s" % (code, expected_timeout, f.get("timeout_ms")))
         models = f.get("models") or {}
