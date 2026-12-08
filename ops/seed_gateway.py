@@ -177,16 +177,11 @@ def run(dry_run: bool, state_path: str, seed_path: str = SEED_PATH) -> Tuple[int
     except OSError as exc:
         return 3, "网关写入失败：%s" % exc
 
-    counts = {"created": 0, "updated": 0, "unchanged": 0}
+    # 摘要取自写入前的差异计划，避免"写完之后再比对，必然全等于期望值"的误报
+    created, updated, unchanged = len(diff["create"]), len(diff["update"]), len(diff["unchanged"])
     after = gateway.list_features()
-    for rec in desired:
-        cur = after.get(rec["code"], {})
-        same = all(cur.get(k) == rec.get(k) for k in COMPARED_FIELDS)
-        counts["unchanged" if same else "updated"] += 1 if rec["code"] in current else 0
-        if rec["code"] not in current:
-            counts["created"] += 1
     return 0, "已登记 %d 个功能（新建 %d / 变更 %d / 无变化 %d），网关共 %d 项" % (
-        len(desired), counts["created"], counts["updated"], counts["unchanged"], len(after))
+        len(desired), created, updated, unchanged, len(after))
 
 
 def main(argv: List[str] | None = None) -> int:
