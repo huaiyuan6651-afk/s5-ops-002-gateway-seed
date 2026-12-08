@@ -10,7 +10,7 @@ python -m venv .venv && . .venv/bin/activate    # Windows: .venv\Scripts\activat
 pip install -r requirements.txt
 
 python -m ops.seed_gateway --dry-run   # 只看差异，不写网关
-python -m ops.seed_gateway             # 执行登记（可重复执行）
+python -m ops.seed_gateway             # 执行登记（可重复执行；首次运行会在当前目录生成 gateway_state.json）
 ```
 
 退出码：`0` 成功或无差异；`1` 种子文件缺失/解析失败；`2` 种子校验失败（缺字段、功能数不是 11、
@@ -19,7 +19,7 @@ python -m ops.seed_gateway             # 执行登记（可重复执行）
 ## 测试
 
 ```bash
-python -m pytest -q          # 18 passed
+python -m pytest             # 18 passed（pytest.ini 已含 -q，不要再加）
 ```
 
 | 测试文件 | 覆盖的验收标准 |
@@ -90,5 +90,5 @@ max_tokens/monthly_token_quota/warn_ratio/schema_id/enabled），全部相同即
 ## 范围与常量
 
 - 只用虚构数据，不出现客户名称；
-- 配置只读环境变量；未引入任何向境外发送数据的 SDK（依赖仅 PyYAML + pytest）；
+- 桩阶段不读环境变量：网关状态文件由 `--state` 指定（默认 `gateway_state.json`，已被 `.gitignore` 忽略）；正式接入时由 `gateway_client` 读取 `GW_BASE_URL` / `GW_TOKEN`。未引入任何向境外发送数据的 SDK（依赖仅 PyYAML + pytest）；
 - 不包含：模型网关本身的实现、复核队列实现、schema 正文、评测集与评分标准。
