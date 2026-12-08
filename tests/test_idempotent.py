@@ -61,3 +61,23 @@ def test_dry_run_never_writes(tmp_path):
     assert code == 0, out
     assert "新增 11" in out, "空网关上 dry-run 应报告 11 项待新增：%s" % out
     assert not os.path.exists(state), "dry-run 不应创建状态文件"
+
+
+def test_update_reports_exactly_one_change(tmp_path):
+    """只改一个字段时，摘要必须是 变更 1 / 无变化 10（不能被"写后再比对"抹平）。"""
+    import yaml
+    state = str(tmp_path / "gateway_state.json")
+    run(dry_run=False, state_path=state)
+
+    seed = yaml.safe_load(open("ops_gateway_seed.yaml", encoding="utf-8"))
+    seed["features"][0]["max_tokens"] = 9999
+    changed = str(tmp_path / "seed_changed.yaml")
+    with open(changed, "w", encoding="utf-8") as f:
+        yaml.safe_dump(seed, f, allow_unicode=True, sort_keys=False)
+
+    code, out = run(dry_run=False, state_path=state, seed_path=changed)
+    assert code == 0, out
+    assert "新建 0" in out and "变更 1" in out and "无变化 10" in out, "摘要计数不对：%s" % out
+
+    code2, out2 = run(dry_run=False, state_path=state, seed_path=changed)
+    assert "变更 0" in out2 and "无变化 11" in out2, "改完再跑应无变化：%s" % out2
