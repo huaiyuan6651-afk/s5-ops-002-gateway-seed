@@ -1,0 +1,150 @@
+# 运营辅助功能在模型网关的注册种子
+# 字段：code / module / review_level / models{primary,fallback} / timeout_ms
+#       max_tokens / monthly_token_quota / warn_ratio / schema_id / enabled
+# 说明：模型 code 为占位值（网关正式型号由 S5-GW 登记后替换），见 README「对接点」。
+version: 1
+warn_ratio: 0.8            # 全局预警线，功能项未覆盖时继承
+features:
+  - code: ops.event_plan
+    module: event
+    display_name: 活动方案生成
+    review_level: L1
+    models:
+      primary: cn-model-a-placeholder
+      fallback: cn-model-b-placeholder
+    timeout_ms: 90000
+    max_tokens: 8000
+    monthly_token_quota: 3000000
+    schema_id: schema.ops.event_plan.v1
+    enabled: true
+
+  - code: ops.event_plan_section
+    module: event
+    display_name: 活动方案章节改写
+    review_level: L1
+    models:
+      primary: cn-model-a-placeholder
+      fallback: cn-model-b-placeholder
+    timeout_ms: 90000
+    max_tokens: 8000
+    monthly_token_quota: 3000000
+    schema_id: schema.ops.event_plan_section.v1
+    enabled: true
+
+  - code: ops.copy.wechat_article
+    module: copy
+    display_name: 公众号长文
+    review_level: L2
+    models:
+      primary: cn-model-a-placeholder
+      fallback: cn-model-b-placeholder
+    timeout_ms: 45000
+    max_tokens: 4000
+    monthly_token_quota: 2000000
+    schema_id: schema.ops.copy.wechat_article.v1
+    enabled: true
+
+  - code: ops.copy.xiaohongshu
+    module: copy
+    display_name: 小红书文案
+    review_level: L2
+    models:
+      primary: cn-model-a-placeholder
+      fallback: cn-model-b-placeholder
+    timeout_ms: 45000
+    max_tokens: 2000
+    monthly_token_quota: 2000000
+    schema_id: schema.ops.copy.xiaohongshu.v1
+    enabled: true
+
+  - code: ops.copy.community
+    module: copy
+    display_name: 社群短文案
+    review_level: L2
+    models:
+      primary: cn-model-a-placeholder
+      fallback: cn-model-b-placeholder
+    timeout_ms: 45000
+    max_tokens: 1500
+    monthly_token_quota: 1500000
+    schema_id: schema.ops.copy.community.v1
+    enabled: true
+
+  - code: ops.copy.notice
+    module: copy
+    display_name: 通知公告
+    review_level: L2
+    models:
+      primary: cn-model-a-placeholder
+      fallback: cn-model-b-placeholder
+    timeout_ms: 45000
+    max_tokens: 1500
+    monthly_token_quota: 1500000
+    schema_id: schema.ops.copy.notice.v1
+    enabled: true
+
+  - code: ops.copy.rewrite
+    module: copy
+    display_name: 文案改写（事实保持）
+    review_level: L2
+    models:
+      primary: cn-model-a-placeholder
+      fallback: cn-model-b-placeholder
+    timeout_ms: 45000
+    max_tokens: 3000
+    monthly_token_quota: 1000000
+    schema_id: schema.ops.copy.rewrite.v1
+    enabled: true
+
+  - code: ops.meeting.map
+    module: meeting
+    display_name: 纪要分段提炼
+    review_level: L1
+    models:
+      primary: cn-model-a-placeholder
+      fallback: cn-model-b-placeholder
+    timeout_ms: 60000
+    max_tokens: 6000
+    monthly_token_quota: 2500000
+    schema_id: schema.ops.meeting.map.v1
+    enabled: true
+
+  - code: ops.meeting.reduce
+    module: meeting
+    display_name: 纪要汇总
+    review_level: L1
+    models:
+      primary: cn-model-a-placeholder
+      fallback: cn-model-b-placeholder
+    timeout_ms: 120000
+    max_tokens: 8000
+    monthly_token_quota: 1500000
+    schema_id: schema.ops.meeting.reduce.v1
+    enabled: true
+
+  - code: ops.meeting.recap
+    module: meeting
+    display_name: 对外回顾稿
+    review_level: L2
+    models:
+      primary: cn-model-a-placeholder
+      fallback: cn-model-b-placeholder
+    timeout_ms: 120000
+    max_tokens: 6000
+    monthly_token_quota: 1000000
+    schema_id: schema.ops.meeting.recap.v1
+    enabled: true
+
+  - code: ops.eval
+    module: eval
+    display_name: 评测专用
+    review_level: L0
+    models:
+      primary: cn-model-a-placeholder
+      fallback: cn-model-b-placeholder
+    timeout_ms: 120000
+    max_tokens: 4000
+    monthly_token_quota: 500000     # 独立配额
+    schema_id: schema.ops.eval.v1
+    enabled: true
+    notes: 评测输出不入业务草稿
