@@ -1,5 +1,5 @@
 ### 1) 首次 dry-run（空网关）
-[dry-run] 网关 F:\项目\2026.11.29 agent尝试\clawhunt\delivery_2385\ops-gateway-seed\gateway_state.json
+[dry-run] 网关 gateway_state.json
 新增 11：ops.copy.community, ops.copy.notice, ops.copy.rewrite, ops.copy.wechat_article, ops.copy.xiaohongshu, ops.eval, ops.event_plan, ops.event_plan_section, ops.meeting.map, ops.meeting.recap, ops.meeting.reduce
 变更 0：-
 无变化 0：-
@@ -10,7 +10,7 @@
 已登记 11 个功能（新建 11 / 变更 0 / 无变化 0），网关共 11 项
 
 ### 3) 再次 dry-run（应无差异）
-[dry-run] 网关 F:\项目\2026.11.29 agent尝试\clawhunt\delivery_2385\ops-gateway-seed\gateway_state.json
+[dry-run] 网关 gateway_state.json
 新增 0：-
 变更 0：-
 无变化 11：ops.copy.community, ops.copy.notice, ops.copy.rewrite, ops.copy.wechat_article, ops.copy.xiaohongshu, ops.eval, ops.event_plan, ops.event_plan_section, ops.meeting.map, ops.meeting.recap, ops.meeting.reduce
