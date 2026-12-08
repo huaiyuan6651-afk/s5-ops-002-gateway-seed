@@ -48,6 +48,8 @@ python -m pytest -q          # 18 passed
 
 预警线全局 0.8，功能项未单独设置时继承。
 
+配额数值与预警比例为本单自拟量级（任务书未给具体值）；timeout_ms 中方案 90s / 文案 45s / 纪要分段 60s / 纪要汇总 120s 来自任务书，`ops.meeting.recap` 与 `ops.eval` 沿用 120s 为本单自定，均可在 yaml 中直接调整。
+
 ## 交付物
 
 - `ops_gateway_seed.yaml` —— 种子配置（11 个功能、10 个字段齐全）
@@ -67,6 +69,8 @@ python -m pytest -q          # 18 passed
 | `StubGateway.list_features()` | `GET /api/gw/features` | 返回 `{code: record}`；record 字段与本种子一致 |
 | `StubGateway.upsert_feature(rec)` | `PUT /api/gw/features/{code}` | 需支持按 `code` 幂等 upsert，返回 created/updated/unchanged |
 | `COMPARED_FIELDS` | — | 幂等比对字段；真实接口若多出 `updated_at` 等元字段，不参与比对 |
+
+正式接入时网关地址与令牌从 `GW_BASE_URL` / `GW_TOKEN` 环境变量读取（桩阶段用 `--state` 指定状态文件）。
 
 模型 code 目前是占位值 `cn-model-a-placeholder` / `cn-model-b-placeholder`，等网关登记已备案的
 国产模型后替换为真实 code；替换只改 yaml，不改脚本。
